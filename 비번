@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>방탈출 온라인 금고</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    input { margin: 5px; padding: 8px; }
+    .message { margin-top: 20px; font-size: 18px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>방탈출 온라인 금고</h1>
+  <p>비밀번호를 입력하세요:</p>
+  <input type="text" id="passwordInput" placeholder="숫자만 입력">
+  <button onclick="checkPassword()">열기</button>
+
+  <div class="message" id="messageBox"></div>
+
+  <script>
+    // 비밀번호와 대응되는 메시지 목록
+    const vault = {
+      "16732": "심의름 입력하구나",
+      "12653": "열어! 이의심사",
+      "12344": "앗! 아쉽구나",
+      "23452": "열받은 복수다",
+      "34564": "잘했어! 정답 동시에 '나는 최고다'라고 외쳐",
+      "47291": "축하합니다! 숨겨진 메시지를 찾았습니다"
+    };
+
+    const wrongMessage = "너무 아쉬워 하지 말것! 우리에게는 내일이 있다";
+
+    function checkPassword() {
+      const input = document.getElementById("passwordInput").value;
+      const messageBox = document.getElementById("messageBox");
+
+      if (vault[input]) {
+        messageBox.textContent = vault[input];
+        messageBox.style.color = "green";
+      } else {
+        messageBox.textContent = wrongMessage;
+        messageBox.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>
